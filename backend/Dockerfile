@@ -1,4 +1,4 @@
-FROM node:24.22.3-alpine@sha256:98e4e60b35fd50143e1838da2957488c25aa3a3efbd48bb679923f77d6d3d873 AS base
+FROM node:24.23.0-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS base
 RUN apk add --no-cache tini && corepack enable && corepack prepare pnpm@latest --activate
 USER node
 RUN mkdir /home/node/cache
