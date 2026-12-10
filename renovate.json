@@ -20,6 +20,13 @@
                 "neoskop/ixy"
             ],
             "enabled": false
+        },
+        {
+            "description": "TypeScript 7.0 ships no JavaScript compiler API: ts-jest declares typescript <7 and the Nest CLI refuses to build with it. Remove this rule when ts-jest (and, where used, @nestjs/cli) support TypeScript 7.",
+            "matchPackageNames": [
+                "typescript"
+            ],
+            "allowedVersions": "<7"
         }
     ],
     "lockFileMaintenance": {
