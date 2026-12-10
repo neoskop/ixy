@@ -1,6 +1,6 @@
 {
     "extends": [
-        "config:best-practices"
+        "github>neoskop/security-guidelines//repo-toolkit/renovate/default.json5"
     ],
     "packageRules": [
         {
