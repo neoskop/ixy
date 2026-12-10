@@ -1,8 +1,49 @@
 {
-    "extends": [
-        "github>neoskop/security-guidelines//repo-toolkit/renovate/default.json5"
+    "description": [
+        "Inline copy of neoskop/security-guidelines, repo-toolkit/renovate/default.json5. That repository is private and this one is public: Renovate cannot read a private preset from a public repository (\"Cannot find preset's package\"). When the preset changes, copy the change here. The repository's own rules follow the preset's rules and win."
     ],
+    "extends": [
+        "config:best-practices",
+        "security:minimumReleaseAgeNpm",
+        ":semanticCommits"
+    ],
+    "osvVulnerabilityAlerts": true,
+    "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
+    "vulnerabilityAlerts": {
+        "enabled": true,
+        "minimumReleaseAge": null,
+        "labels": [
+            "security",
+            "severity:{{vulnerabilitySeverity}}"
+        ]
+    },
     "packageRules": [
+        {
+            "matchDatasources": [
+                "docker",
+                "github-tags",
+                "github-runners"
+            ],
+            "pinDigests": true
+        },
+        {
+            "matchUpdateTypes": [
+                "patch",
+                "pin",
+                "digest"
+            ],
+            "automerge": true
+        },
+        {
+            "matchDepTypes": [
+                "devDependencies"
+            ],
+            "matchUpdateTypes": [
+                "minor",
+                "patch"
+            ],
+            "automerge": true
+        },
         {
             "matchUpdateTypes": [
                 "minor",
@@ -31,6 +72,9 @@
     ],
     "lockFileMaintenance": {
         "enabled": true,
+        "schedule": [
+            "before 6am on monday"
+        ],
         "automerge": true,
         "automergeType": "pr",
         "platformAutomerge": true
