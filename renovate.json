@@ -8,7 +8,9 @@
         ":semanticCommits"
     ],
     "osvVulnerabilityAlerts": true,
-    "dependencyDashboardOSVVulnerabilitySummary": "unresolved",
+    "dependencyDashboard": {
+        "osvVulnerabilitySummary": "unresolved"
+    },
     "vulnerabilityAlerts": {
         "enabled": true,
         "minimumReleaseAge": null,
