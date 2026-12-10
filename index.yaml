@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   ixy:
   - apiVersion: v2
+    appVersion: 3.1.1
+    created: "2026-12-10T20:30:09.6692435Z"
+    description: Helm chart to deploy ixy cluster
+    digest: 5d0f38fa6977541765234a02dab32b1c6b33722eafb325d6f43f2bf6d460b715
+    name: ixy
+    type: application
+    urls:
+    - https://github.com/neoskop/ixy/releases/download/ixy-3.1.1/ixy-3.1.1.tgz
+    version: 3.1.1
+  - apiVersion: v2
     appVersion: 3.1.0
     created: "2026-10-22T10:49:53.82817398Z"
     description: Helm chart to deploy ixy cluster
@@ -61,4 +71,4 @@ entries:
     urls:
     - https://github.com/neoskop/ixy/releases/download/ixy-2.0.0/ixy-2.0.0.tgz
     version: 2.0.0
-generated: "2026-10-22T10:49:53.828191147Z"
+generated: "2026-12-10T20:30:09.669264491Z"
