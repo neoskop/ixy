@@ -18,4 +18,10 @@ FROM base AS production
 RUN pnpm install --frozen-lockfile
 COPY --chown=node:node . .
 RUN pnpm build && pnpm prune --prod
+# npm is not used at runtime, but its bundled packages (tar) show up in every image scan.
+# apk upgrade picks up Alpine fixes that the pinned base image does not have yet.
+USER root
+RUN apk upgrade --no-cache && \
+    rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+USER node
 CMD [ "pnpm", "start:prod" ]
